@@ -11,6 +11,8 @@
 </p>
 
 <p align="center">
+  <a href="https://apps.apple.com/app/daily-plants/id6759871366"><img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store" height="52"></a>
+  <a href="https://play.google.com/store/apps/details?id=dev.mzikmund.dailyplants"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="76"></a>
   <a href="https://apps.microsoft.com/detail/9NKK3K501RZG"><img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft" height="52"></a>
 </p>
 
@@ -71,9 +73,9 @@ And in your pocket:
 | Platform | Where |
 |----------|-------|
 | Windows | [Microsoft Store](https://apps.microsoft.com/detail/9NKK3K501RZG) |
-| iPhone and iPad | Coming soon to the App Store |
-| Android | Coming soon to Google Play |
-| Mac | Coming soon to the Mac App Store |
+| iPhone and iPad | [App Store](https://apps.apple.com/app/daily-plants/id6759871366) |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=dev.mzikmund.dailyplants) |
+| Mac | [App Store](https://apps.apple.com/app/daily-plants/id6759871366) (same listing, on Apple-silicon Macs) |
 | Linux and the web | [Build it yourself](#build-it-yourself) |
 
 ## Build it yourself
