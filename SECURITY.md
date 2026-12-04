@@ -8,7 +8,7 @@
 
 ## Reporting a Vulnerability
 
-We take security seriously. If you discover a security vulnerability in Daily Dozen, please report it responsibly.
+We take security seriously. If you discover a security vulnerability in Daily Plants, please report it responsibly.
 
 ### How to Report
 
@@ -48,7 +48,7 @@ Please include the following information in your report:
 
 This security policy applies to:
 
-- The Daily Dozen application source code
+- The Daily Plants application source code
 - Official releases on app stores
 - The project's build and deployment infrastructure
 
@@ -78,7 +78,7 @@ The following are generally out of scope:
 
 ## Data Security
 
-Daily Dozen is designed with privacy in mind:
+Daily Plants is designed with privacy in mind:
 
 - **All data is stored locally** on your device
 - **No data is transmitted** to external servers
@@ -98,4 +98,4 @@ For non-security-related questions, please use:
 - [GitHub Issues](https://github.com/user/daily-dozen/issues)
 - [GitHub Discussions](https://github.com/user/daily-dozen/discussions)
 
-Thank you for helping keep Daily Dozen secure!
+Thank you for helping keep Daily Plants secure!
