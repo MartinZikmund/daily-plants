@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-Daily Dozen uses third-party libraries and content. This document provides attribution and license information for these dependencies.
+Daily Plants uses third-party libraries and content. This document provides attribution and license information for these dependencies.
 
 ---
 
