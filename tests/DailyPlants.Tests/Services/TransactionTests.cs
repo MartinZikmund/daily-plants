@@ -41,7 +41,7 @@ public class TransactionTests
     [TestMethod]
     public async Task RunInTransactionAsync_WhenTheOperationThrows_DiscardsEveryWrite()
     {
-        await Assert.ThrowsExceptionAsync<InvalidOperationException>(async () =>
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
             await _service.RunInTransactionAsync(async () =>
             {
                 await _service.SaveEntryAsync(new DailyEntry { Date = Date(1), ItemId = "beans", ServingsCompleted = 3 });
@@ -58,7 +58,7 @@ public class TransactionTests
     {
         await _service.SaveEntryAsync(new DailyEntry { Date = Date(1), ItemId = "beans", ServingsCompleted = 1 });
 
-        await Assert.ThrowsExceptionAsync<InvalidOperationException>(async () =>
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
             await _service.RunInTransactionAsync(async () =>
             {
                 await _service.SaveEntryAsync(new DailyEntry { Date = Date(1), ItemId = "beans", ServingsCompleted = 3 });
@@ -91,7 +91,7 @@ public class TransactionTests
         var tapRecorded = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
 
         // An import that will fail, holding a transaction open while it does.
-        var import = Assert.ThrowsExceptionAsync<InvalidOperationException>(async () =>
+        var import = Assert.ThrowsExactlyAsync<InvalidOperationException>(async () =>
             await _service.RunInTransactionAsync(async () =>
             {
                 await _service.SaveEntryAsync(new DailyEntry { Date = Date(1), ItemId = "beans", ServingsCompleted = 3 });

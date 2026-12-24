@@ -8,7 +8,6 @@
         <Nullable>enable</Nullable>
         <IsPackable>false</IsPackable>
         <IsTestProject>true</IsTestProject>
-        <EnableMSTestRunner>true</EnableMSTestRunner>
         <GenerateDocumentationFile>false</GenerateDocumentationFile>
 
         <!-- The trimmed Windows package runs without reflection-based JSON, so the tests do too. -->

@@ -41,7 +41,7 @@ public class MacBundleTests
         entitlements.Should().ContainKey("com.apple.security.app-sandbox").WhoseValue.Name.LocalName.Should().Be("true");
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow("com.apple.security.network.client", "the Resources page loads the NutritionFacts.org feeds")]
     [DataRow("com.apple.security.files.user-selected.read-write", "export and import go through the save and open panels")]
     public void Entitlements_AllowWhatTheAppUses(string key, string because)

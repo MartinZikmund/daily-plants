@@ -250,7 +250,7 @@ public class SchemaMigrationTests
 
         // v3 reads the unit preference to decide whether to convert, and that throws.
         var failing = new SqliteDataService(new ThrowingPreferences(), _dbPath);
-        await Assert.ThrowsExceptionAsync<InvalidOperationException>(failing.InitializeAsync);
+        await Assert.ThrowsExactlyAsync<InvalidOperationException>(failing.InitializeAsync);
 
         (await ReadUserVersionAsync(_dbPath)).Should().Be(3,
             "a migration that threw must not leave a version claiming it ran - the next "

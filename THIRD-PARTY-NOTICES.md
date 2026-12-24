@@ -72,7 +72,7 @@ Licensed under the MIT License
 
 ### Windows Community Toolkit
 
-- **Source copy**: `SettingsCard`, `SettingsExpander` and their state triggers, in `src/DailyPlants/ThirdParty/CommunityToolkit`
+- **Package**: CommunityToolkit.WinUI.Controls.SettingsControls (Windows), CommunityToolkit.Uno.Controls.SettingsControls (other platforms)
 - **License**: MIT License
 - **Project**: https://github.com/CommunityToolkit/Windows
 
