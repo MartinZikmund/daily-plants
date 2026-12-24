@@ -9,34 +9,14 @@ public class AppResourcesTests
     private const string ToolkitPackage = "CommunityToolkit.WinUI.Controls.SettingsControls";
 
     private static readonly XNamespace Presentation = "http://schemas.microsoft.com/winfx/2006/xaml/presentation";
-    private static readonly XNamespace Xaml = "http://schemas.microsoft.com/winfx/2006/xaml";
 
     [TestMethod]
-    public void App_MergesOnlyDictionariesThatExist()
-    {
-        var (_, missing) = MergedDictionaries();
+    public void App_MergesOnlyDictionariesThatExist() =>
+        MissingDictionaries().Should().BeEmpty("a merged dictionary that does not exist crashes the app at startup");
 
-        missing.Should().BeEmpty("a merged dictionary that does not exist crashes the app at startup");
-    }
-
-    // Goes away with the source copy, see src/DailyPlants/ThirdParty/CommunityToolkit/README.md
-    [DataTestMethod]
-    [DataRow("SettingsCard")]
-    [DataRow("SettingsExpander")]
-    public void SettingsControlsCopy_HasAnImplicitStyleReachableFromTheApp(string control)
-    {
-        var implicitStyleTargets = MergedDictionaries().ProjectFiles
-            .SelectMany(file => XDocument.Load(file).Root!.Elements(Presentation + "Style"))
-            .Where(style => style.Attribute(Xaml + "Key") is null)
-            .Select(style => style.Attribute("TargetType")?.Value);
-
-        implicitStyleTargets.Should().Contain($"local:{control}", "a control without a style has no template, so it renders nothing");
-    }
-
-    private static (List<string> ProjectFiles, List<string> Missing) MergedDictionaries()
+    private static List<string> MissingDictionaries()
     {
         var projectRoot = Path.Combine(RepoRoot(), "src", "DailyPlants");
-        List<string> projectFiles = new();
         List<string> missing = new();
         Queue<string> pending = new([Path.Combine(projectRoot, "App.xaml")]);
 
@@ -55,7 +35,6 @@ public class AppResourcesTests
                 var file = Path.Combine(projectRoot, path.Replace('/', Path.DirectorySeparatorChar));
                 if (File.Exists(file))
                 {
-                    projectFiles.Add(file);
                     pending.Enqueue(file);
                 }
                 else if (!IsShippedInPackage(path))
@@ -65,7 +44,7 @@ public class AppResourcesTests
             }
         }
 
-        return (projectFiles, missing);
+        return missing;
     }
 
     private static bool IsShippedInPackage(string path) =>

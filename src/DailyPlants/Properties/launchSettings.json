@@ -44,7 +44,7 @@
     },
     "DailyPlants (Desktop WSL2)": {
       "commandName": "WSL2",
-      "commandLineArgs": "{ProjectDir}/bin/Debug/net9.0-desktop/DailyPlants.dll",
+      "commandLineArgs": "{ProjectDir}/bin/Debug/net11.0-desktop/DailyPlants.dll",
       "distributionName": "",
       "compatibleTargetFramework": "desktop"
     }

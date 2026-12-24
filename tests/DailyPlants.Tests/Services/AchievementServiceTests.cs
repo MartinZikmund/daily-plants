@@ -88,7 +88,7 @@ public class AchievementServiceTests
         data.Verify(d => d.SaveEarnedAchievementAsync(It.Is<EarnedAchievement>(e => e.AchievementId == "streak_30")), Times.Once);
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(1, 0, "milestone_first_day", true)]
     [DataRow(0, 0, "milestone_first_day", false)]
     [DataRow(7, 0, "milestone_first_week", true)]

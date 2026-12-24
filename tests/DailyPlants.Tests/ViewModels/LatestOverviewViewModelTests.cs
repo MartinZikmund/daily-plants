@@ -172,7 +172,7 @@ public class LatestOverviewViewModelTests
         vm.Latest.Title.Should().Be(Localizer.GetString("Resources_TabLatest"));
     }
 
-    [DataTestMethod]
+    [TestMethod]
     [DataRow(FeedKind.Blog)]
     [DataRow(FeedKind.Videos)]
     [DataRow(FeedKind.Podcast)]
