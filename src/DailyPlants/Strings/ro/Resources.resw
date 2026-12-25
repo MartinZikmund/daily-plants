@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>Deschide folderul de jurnale</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>Verificați greutățile salvate</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>Versiunea 0.7 a considerat drept kilograme unele greutăți salvate în livre. Greutățile selectate vor fi corectate. Debifați-le pe cele care sunt deja corecte.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>Toate greutățile</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>Acum</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>După</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>Corectează</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>Păstrează tot</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>Mai târziu</value>
+  </data>
 </root>

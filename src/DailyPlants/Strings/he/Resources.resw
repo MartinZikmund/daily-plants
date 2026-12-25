@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>פתיחת תיקיית היומנים</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>בדיקת המשקלים השמורים</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>גרסה 0.7 החשיבה חלק מהמשקלים שנשמרו בליברות כקילוגרמים. המשקלים שנבחרו יתוקנו. יש לבטל את הבחירה במשקלים שכבר נכונים.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>כל המשקלים</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>עכשיו</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>אחרי</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>תיקון הנבחרים</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>להשאיר הכול</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>מאוחר יותר</value>
+  </data>
 </root>

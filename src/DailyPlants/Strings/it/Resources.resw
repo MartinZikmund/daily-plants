@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>Apri la cartella dei log</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>Controlla i pesi salvati</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>La versione 0.7 ha contato come chilogrammi alcuni pesi salvati in libbre. I pesi selezionati verranno corretti. Deseleziona quelli già giusti.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>Tutti i pesi</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>Ora</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>Dopo</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>Correggi</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>Mantieni tutto</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>Più tardi</value>
+  </data>
 </root>

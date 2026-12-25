@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>Otwórz folder dzienników</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>Sprawdź zapisane wagi</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>Wersja 0.7 liczyła niektóre wagi zapisane w funtach jako kilogramy. Zaznaczone wagi zostaną poprawione. Odznacz te, które już są prawidłowe.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>Wszystkie wagi</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>Teraz</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>Potem</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>Popraw</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>Zostaw wszystkie</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>Później</value>
+  </data>
 </root>

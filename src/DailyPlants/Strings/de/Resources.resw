@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>Protokollordner öffnen</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>Gespeicherte Gewichte prüfen</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>Version 0.7 hat einige in Pfund gespeicherte Gewichte als Kilogramm gezählt. Die ausgewählten Gewichte werden korrigiert. Wählen Sie alle ab, die bereits stimmen.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>Alle Gewichte</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>Jetzt</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>Danach</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>Korrigieren</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>Alle behalten</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>Später</value>
+  </data>
 </root>

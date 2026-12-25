@@ -1,4 +1,4 @@
-﻿using DailyPlants.Models;
+using DailyPlants.Models;
 using DailyPlants.Services.Entities;
 using DailyPlants.Services.Settings;
 using SQLite;
@@ -8,10 +8,11 @@ namespace DailyPlants.Services;
 /// <summary>
 /// SQLite implementation of IDataService using sqlite-net ORM with async connection.
 /// </summary>
-public class SqliteDataService : IDataService
+public class SqliteDataService : IDataService, IWeightReview
 {
     private readonly SQLiteAsyncConnection _connection;
     private readonly IAppPreferences _appPreferences;
+    private readonly OldWeights _oldWeights;
     private bool _initialized;
 
     /// <summary>
@@ -31,8 +32,19 @@ public class SqliteDataService : IDataService
     }
 
     public SqliteDataService(IAppPreferences appPreferences, string databasePath)
+        : this(appPreferences, databasePath, OldWeights.Fine)
+    {
+    }
+
+    internal SqliteDataService(IAppPreferences appPreferences, OldWeights oldWeights)
+        : this(appPreferences, GetDefaultDatabasePath(), oldWeights)
+    {
+    }
+
+    internal SqliteDataService(IAppPreferences appPreferences, string databasePath, OldWeights oldWeights)
     {
         _appPreferences = appPreferences;
+        _oldWeights = oldWeights;
 
         var directory = Path.GetDirectoryName(databasePath);
         if (!string.IsNullOrEmpty(directory) && !Directory.Exists(directory))
@@ -91,6 +103,11 @@ public class SqliteDataService : IDataService
             // imperial user's existing rows are pounds and their HeightCm is really inches.
             await MigrateAsync(3, ConvertStoredWeightsToKilogramsAsync);
         }
+        else if (_oldWeights != OldWeights.Fine && !await HasWeightReviewAsync())
+        {
+            // 0.7.29 on iOS raised the version without converting, because it couldn't see the old unit.
+            await RunAtomicallyAsync(StartWeightReviewAsync);
+        }
 
         // No migration for B12 leaving the daily target or Stay Hydrated leaving Beverages: both
         // are decided when reading, and the rows they wrote still mean the same thing.
@@ -110,15 +127,20 @@ public class SqliteDataService : IDataService
     /// which is exactly where the OS kills apps. The next launch would then apply the same
     /// migration again: for v3 that divides every stored weight by 2.2 a second time.
     /// </summary>
-    private async Task MigrateAsync(int version, Func<Task> migrate)
+    private Task MigrateAsync(int version, Func<Task> migrate) => RunAtomicallyAsync(async () =>
+    {
+        await migrate();
+
+        // user_version lives in the database header, so this bump rolls back with the rest.
+        await _connection.ExecuteAsync($"PRAGMA user_version = {version}");
+    });
+
+    private async Task RunAtomicallyAsync(Func<Task> change)
     {
         await _connection.ExecuteAsync("BEGIN TRANSACTION");
         try
         {
-            await migrate();
-
-            // user_version lives in the database header, so this bump rolls back with the rest.
-            await _connection.ExecuteAsync($"PRAGMA user_version = {version}");
+            await change();
             await _connection.ExecuteAsync("COMMIT");
         }
         catch
@@ -142,7 +164,12 @@ public class SqliteDataService : IDataService
 
     private async Task ConvertStoredWeightsToKilogramsAsync()
     {
-        if (_appPreferences.UseMetricUnits)
+        if (_oldWeights != OldWeights.Fine)
+        {
+            // They are converted right here, so an empty review stops the app from asking about them.
+            await CreateWeightReviewAsync();
+        }
+        else if (_appPreferences.UseMetricUnits)
         {
             // Already stored in kilograms.
             return;
@@ -378,6 +405,60 @@ public class SqliteDataService : IDataService
             ExitWrite(gated);
         }
     }
+
+    // ===== Weights from 0.5 =====
+
+    // The WeightUnitReview table is the question, the answer and the backup in one. It holds the weights
+    // as they were, Corrected stays empty until the person answers, and once the table exists the app
+    // never starts the review again.
+
+    private async Task<bool> HasWeightReviewAsync() =>
+        await _connection.ExecuteScalarAsync<int>(
+            "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'WeightUnitReview'") > 0;
+
+    private Task CreateWeightReviewAsync() =>
+        _connection.ExecuteAsync(
+            "CREATE TABLE IF NOT EXISTS WeightUnitReview (Date TEXT PRIMARY KEY NOT NULL, Weight REAL NOT NULL, Corrected INTEGER)");
+
+    private async Task StartWeightReviewAsync()
+    {
+        await CreateWeightReviewAsync();
+        await _connection.ExecuteAsync(
+            "INSERT INTO WeightUnitReview (Date, Weight) SELECT Date, Weight FROM WeightEntries");
+    }
+
+    async Task<IReadOnlyList<WeightEntry>> IWeightReview.GetWeightsToReviewAsync()
+    {
+        await EnsureInitializedAsync();
+
+        if (!await HasWeightReviewAsync())
+        {
+            return [];
+        }
+
+        // A weight that was typed again since then is no longer in question.
+        var entities = await _connection.QueryAsync<WeightEntryEntity>(
+            "SELECT w.* FROM WeightEntries w JOIN WeightUnitReview r ON r.Date = w.Date AND r.Weight = w.Weight "
+            + "WHERE r.Corrected IS NULL ORDER BY w.Date");
+
+        return entities.Select(ToModel).ToList();
+    }
+
+    async Task IWeightReview.FinishWeightReviewAsync(IReadOnlyCollection<DateOnly> inPounds) =>
+        await RunInTransactionAsync(async () =>
+        {
+            foreach (var date in inPounds.Select(IsoDate.ToStorage))
+            {
+                await _connection.ExecuteAsync(
+                    "UPDATE WeightEntries SET Weight = Weight / ? WHERE Date = ? AND Weight = "
+                    + "(SELECT Weight FROM WeightUnitReview WHERE Date = ? AND Corrected IS NULL)",
+                    UnitConverter.PoundsPerKilogram, date, date);
+                await _connection.ExecuteAsync(
+                    "UPDATE WeightUnitReview SET Corrected = 1 WHERE Date = ? AND Corrected IS NULL", date);
+            }
+
+            await _connection.ExecuteAsync("UPDATE WeightUnitReview SET Corrected = 0 WHERE Corrected IS NULL");
+        });
 
     // ===== Statistics =====
 

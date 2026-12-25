@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>打开日志文件夹</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>检查已保存的体重</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>0.7 版把一些以磅保存的体重当成了千克。所选体重将被更正。请取消选择已经正确的体重。</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>所有体重</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>现在</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>更正后</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>更正所选</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>全部保留</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>稍后</value>
+  </data>
 </root>

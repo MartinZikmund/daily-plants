@@ -42,6 +42,14 @@ public partial class App : Application
 
     protected IHost? Host { get; private set; }
 
+    /// <summary>What an update from Uno 6 left to do. Only the iOS head sets it.</summary>
+    internal OldSettingsResult OldSettings { get; init; } = OldSettingsResult.NothingToDo;
+
+    private readonly TaskCompletionSource _startupDialogsClosed = new();
+
+    /// <summary>Completes once no start-up dialog is open, so the teaching tips don't open over one.</summary>
+    internal Task StartupDialogsClosed => _startupDialogsClosed.Task;
+
     /// <summary>
     /// Gets the current App instance.
     /// </summary>
@@ -101,7 +109,10 @@ public partial class App : Application
                     // Register services
                     services.AddSingleton<IPreferences, Preferences>();
                     services.AddSingleton<IAppPreferences, AppPreferences>();
-                    services.AddSingleton<IDataService, SqliteDataService>();
+                    services.AddSingleton<SqliteDataService>(provider =>
+                        new(provider.GetRequiredService<IAppPreferences>(), OldSettings.Weights));
+                    services.AddSingleton<IDataService>(provider => provider.GetRequiredService<SqliteDataService>());
+                    services.AddSingleton<IWeightReview>(provider => provider.GetRequiredService<SqliteDataService>());
                     services.AddSingleton<ILocalizationService, LocalizationService>();
                     services.AddSingleton<IAchievementService, AchievementService>();
                     services.AddSingleton<ITipService, TipService>();
@@ -128,6 +139,11 @@ public partial class App : Application
         MainWindow.SetWindowIcon();
 
         Host = builder.Build();
+
+        if (OldSettings.Failure is { } settingsFailure)
+        {
+            Log.LogError(settingsFailure, "The settings from before the update could not be moved, trying again next time");
+        }
 
         var databaseFailure = await InitializeDataAsync();
 
@@ -164,6 +180,50 @@ public partial class App : Application
         if (databaseFailure is not null)
         {
             await ShowDatabaseFailureAsync(databaseFailure);
+        }
+        else
+        {
+            await AskAboutOldWeightsAsync();
+        }
+
+        _startupDialogsClosed.TrySetResult();
+    }
+
+    /// <summary>
+    /// 0.7.29 on iOS counted some weights in pounds as kilograms. Which ones can't be known for sure, so
+    /// the person confirms them once. Closing the app or choosing "Later" asks again at the next start.
+    /// </summary>
+    private async Task AskAboutOldWeightsAsync()
+    {
+        if (OldSettings.Weights == OldWeights.Fine)
+        {
+            return;
+        }
+
+        try
+        {
+            var review = Host!.Services.GetRequiredService<IWeightReview>();
+            var weights = await review.GetWeightsToReviewAsync();
+            if (weights.Count == 0)
+            {
+                return;
+            }
+
+            var useMetric = Host.Services.GetRequiredService<IAppPreferences>().UseMetricUnits;
+            WeightReviewDialog dialog = new(new(review, weights, OldSettings.Weights, useMetric))
+            {
+                XamlRoot = MainWindow?.Content?.XamlRoot,
+                RequestedTheme = (MainWindow?.Content as FrameworkElement)?.ActualTheme ?? ElementTheme.Default
+            };
+
+            if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            {
+                await dialog.ViewModel.ApplyAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.LogError(ex, "Could not review the weights from before the update");
         }
     }
 

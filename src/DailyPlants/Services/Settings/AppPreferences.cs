@@ -4,18 +4,18 @@ namespace DailyPlants.Services.Settings;
 
 public class AppPreferences : IAppPreferences
 {
-    private const string DailyDozenEnabledKey = "DailyDozenEnabled";
-    private const string TwentyOneTweaksEnabledKey = "TwentyOneTweaksEnabled";
-    private const string WeightTrackingEnabledKey = "WeightTrackingEnabled";
-    private const string UseMetricUnitsKey = "UseMetricUnits";
-    private const string HeightCmKey = "HeightCm";
-    private const string UnitsAreCanonicalKey = "UnitsAreCanonical";
-    private const string GoalWeightKey = "GoalWeight";
-    private const string ThemePreferenceKey = "ThemePreference";
-    private const string LanguageKey = "Language";
-    private const string DisabledItemIdsKey = "DisabledItemIds";
-    private const string HasSeenChecklistImpactWarningKey = "HasSeenChecklistImpactWarning";
-    private const string SeenTipsKey = "SeenTips";
+    internal const string DailyDozenEnabledKey = "DailyDozenEnabled";
+    internal const string TwentyOneTweaksEnabledKey = "TwentyOneTweaksEnabled";
+    internal const string WeightTrackingEnabledKey = "WeightTrackingEnabled";
+    internal const string UseMetricUnitsKey = "UseMetricUnits";
+    internal const string HeightCmKey = "HeightCm";
+    internal const string UnitsAreCanonicalKey = "UnitsAreCanonical";
+    internal const string GoalWeightKey = "GoalWeight";
+    internal const string ThemePreferenceKey = "ThemePreference";
+    internal const string LanguageKey = "Language";
+    internal const string DisabledItemIdsKey = "DisabledItemIds";
+    internal const string HasSeenChecklistImpactWarningKey = "HasSeenChecklistImpactWarning";
+    internal const string SeenTipsKey = "SeenTips";
 
     private readonly IPreferences _preferences;
 
