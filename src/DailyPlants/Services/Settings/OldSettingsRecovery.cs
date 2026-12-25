@@ -22,6 +22,9 @@ internal static class OldSettingsRecovery
     /// </summary>
     internal const string OldWeightsKey = "WeightsFromVersion05";
 
+    /// <summary>Uno's own key. It reads it in the Application constructor, before the app's settings.</summary>
+    private const string UnoLanguageKey = "__Uno.PrimaryLanguageOverride";
+
     private const string True = "System.Boolean:True";
     private const string False = "System.Boolean:False";
     private const string NumberPrefix = "System.Double:";
@@ -37,6 +40,7 @@ internal static class OldSettingsRecovery
         {
             weights = DescribeOldWeights(places);
             RestoreSwitchesNobodyTouched(places);
+            RestoreLanguageAtStart(places);
 
             if (UsedPoundsIn05(places))
             {
@@ -114,6 +118,19 @@ internal static class OldSettingsRecovery
             {
                 places.RemoveNew(key);
             }
+        }
+    }
+
+    /// <summary>
+    /// 0.7.29 lost the chosen language and stored the phone's language for Uno instead. If that stayed,
+    /// dates and numbers would follow it until the app is started a second time.
+    /// </summary>
+    private static void RestoreLanguageAtStart(ISettingsPlaces places)
+    {
+        if (places.ReadOld(AppPreferences.LanguageKey) is not null
+            && places.ReadNew(AppPreferences.LanguageKey) is null)
+        {
+            places.RemoveNew(UnoLanguageKey);
         }
     }
 
