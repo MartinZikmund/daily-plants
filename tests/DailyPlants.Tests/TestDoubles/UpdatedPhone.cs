@@ -11,7 +11,15 @@ internal sealed class UpdatedPhone : IDisposable
 {
     private readonly string _dbPath = Path.Combine(Path.GetTempPath(), $"DailyPlants-Phone-{Guid.NewGuid():N}.db");
 
+    /// <summary>Where Uno keeps the language it applies before the app can read its own setting.</summary>
+    private const string UnoLanguageKey = "__Uno.PrimaryLanguageOverride";
+
+    private const string PhoneLanguage = "en";
+
     public FakeSettingsPlaces Settings { get; } = new();
+
+    /// <summary>The language of dates and numbers at the next start.</summary>
+    public string? LanguageAtStart => Settings.New.GetValueOrDefault(UnoLanguageKey)?.Split(':')[1];
 
     /// <summary>What the app reads after an update to 0.7 or later.</summary>
     public AppPreferences Preferences => new(new StoredPreferences(Settings.New));
@@ -22,6 +30,7 @@ internal sealed class UpdatedPhone : IDisposable
     public async Task UseVersion05Async(Action<AppPreferences> choose, params (DateOnly Date, double Typed)[] weights)
     {
         choose(OldPreferences);
+        ApplyLanguage(Settings.Old, OldPreferences);
 
         var seed = Open(new FakeAppPreferences(), OldWeights.Fine);
         await seed.InitializeAsync();
@@ -38,6 +47,7 @@ internal sealed class UpdatedPhone : IDisposable
     {
         await Open(OldPreferences, OldWeights.Fine).InitializeAsync();
         choose?.Invoke(OldPreferences);
+        ApplyLanguage(Settings.Old, OldPreferences);
     }
 
     /// <summary>0.7.29 looked only in the new place, which was empty.</summary>
@@ -46,6 +56,7 @@ internal sealed class UpdatedPhone : IDisposable
         var service = Open(Preferences, OldWeights.Fine);
         await service.InitializeAsync();
         choose?.Invoke(Preferences);
+        ApplyLanguage(Settings.New, Preferences);
         foreach (var (date, kilograms) in weights)
         {
             await service.SaveWeightEntryAsync(new WeightEntry { Date = date, Weight = kilograms });
@@ -106,6 +117,10 @@ internal sealed class UpdatedPhone : IDisposable
             // SQLite may still hold the file; it's in the temp folder either way.
         }
     }
+
+    /// <summary>Every version stores the language it starts in, chosen or not.</summary>
+    private static void ApplyLanguage(Dictionary<string, string> place, AppPreferences preferences) =>
+        place[UnoLanguageKey] = $"System.String:{preferences.Language ?? PhoneLanguage}";
 
     private SqliteDataService Open(IAppPreferences preferences, OldWeights oldWeights) =>
         new(preferences, _dbPath, oldWeights);

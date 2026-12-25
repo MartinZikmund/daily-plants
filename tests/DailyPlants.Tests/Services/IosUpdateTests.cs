@@ -48,6 +48,7 @@ public class IosUpdateTests
         preferences.GoalWeight.Should().BeApproximately(74.84, Precision, "165 lb is 74.84 kg");
         preferences.ThemePreference.Should().Be(2);
         preferences.Language.Should().Be("cs");
+        _phone.LanguageAtStart.Should().Be("cs", "dates and numbers follow this from the first start on");
         preferences.DisabledItemIds.Should().Be("beans");
         preferences.UnitsAreCanonical.Should().BeTrue();
         _phone.Settings.Old.Should().BeEmpty();
@@ -331,6 +332,18 @@ public class IosUpdateTests
     }
 
     [TestMethod]
+    public async Task LanguageChosenOn0729_WinsOverTheOldOne()
+    {
+        await _phone.UseVersion05Async(ChooseImperial);
+        await _phone.UseVersion0729Async(p => p.Language = "de");
+
+        await _phone.StartFixedVersionAsync();
+
+        _phone.Preferences.Language.Should().Be("de");
+        _phone.LanguageAtStart.Should().Be("de");
+    }
+
+    [TestMethod]
     public async Task OpeningSettingsOn0729_IsNotAChoice()
     {
         await _phone.UseVersion05Async(p =>
@@ -419,6 +432,7 @@ public class IosUpdateTests
             phone.Preferences.GoalWeight.Should().BeApproximately(74.84, Precision);
             phone.Preferences.UseMetricUnits.Should().BeFalse();
             phone.Preferences.DailyDozenEnabled.Should().BeFalse();
+            phone.LanguageAtStart.Should().Be("cs");
             phone.Settings.Old.Should().BeEmpty();
             (await phone.ReadWeightsAsync())[0].Should().BeApproximately(81.65, Precision);
             (await phone.ReadWeightsAsync())[1].Should().BeApproximately(80.01, Precision);
