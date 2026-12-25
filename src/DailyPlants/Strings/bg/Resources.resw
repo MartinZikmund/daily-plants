@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>Отваряне на папката с журнали</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>Проверете записаните тегла</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>Версия 0.7 отчете като килограми някои тегла, записани в паундове. Избраните тегла ще бъдат коригирани. Премахнете отметката от тези, които вече са верни.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>Всички тегла</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>Сега</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>След това</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>Коригирай</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>Запази всички</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>По-късно</value>
+  </data>
 </root>

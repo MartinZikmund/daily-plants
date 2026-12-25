@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>Naplómappa megnyitása</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>Ellenőrizze a mentett súlyokat</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>A 0.7-es verzió néhány fontban mentett súlyt kilogrammnak vett. A kijelölt súlyokat az alkalmazás kijavítja. Törölje a jelölést azoknál, amelyek már helyesek.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>Minden súly</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>Most</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>Utána</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>Javítás</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>Mind marad</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>Később</value>
+  </data>
 </root>

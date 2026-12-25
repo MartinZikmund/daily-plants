@@ -18,6 +18,11 @@ Checklist content re-checked against NutritionFacts.org and the official Daily D
 - Item details now show safety guidance and more serving options.
 
 ### Fixed
+- iPhone and iPad: settings that disappeared with the update to 0.7 come back. Anything set up
+  again since then is kept.
+- iPhone and iPad: people who used pounds in 0.5 get their height and goal weight back in the
+  right unit. If 0.7 already counted their old weights as kilograms, the app shows each weight
+  before and after and corrects the ones they confirm.
 - Exercise Timing no longer suggests "afternoon", and now covers diabetes and prediabetes.
 - Added missing safety guidance for B12 over 65, vinegar, hydration, fluid limits and mild
   Trendelenburg.

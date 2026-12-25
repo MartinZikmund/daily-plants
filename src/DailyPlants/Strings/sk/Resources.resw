@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>Otvoriť priečinok s protokolmi</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>Skontrolujte uložené váhy</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>Verzia 0.7 počítala niektoré váhy uložené v librách ako kilogramy. Vybrané váhy sa opravia. Pri tých, ktoré sú už správne, výber zrušte.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>Všetky váhy</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>Teraz</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>Potom</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>Opraviť vybrané</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>Všetko ponechať</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>Neskôr</value>
+  </data>
 </root>

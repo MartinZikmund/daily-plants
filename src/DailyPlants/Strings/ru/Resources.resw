@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>Открыть папку журналов</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>Проверьте сохранённый вес</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>Версия 0.7 посчитала некоторые записи веса в фунтах килограммами. Выбранные записи будут исправлены. Снимите отметку с тех, которые уже верны.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>Все записи</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>Сейчас</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>После</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>Исправить</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>Оставить всё</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>Позже</value>
+  </data>
 </root>

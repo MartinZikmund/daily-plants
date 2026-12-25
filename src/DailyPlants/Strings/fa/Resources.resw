@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>باز کردن پوشه گزارش‌ها</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>وزن‌های ذخیره‌شده را بررسی کنید</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>نسخهٔ 0.7 برخی از وزن‌های ذخیره‌شده به پوند را کیلوگرم حساب کرد. وزن‌های انتخاب‌شده اصلاح می‌شوند. انتخاب وزن‌هایی را که از قبل درست هستند بردارید.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>همهٔ وزن‌ها</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>اکنون</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>پس از اصلاح</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>اصلاح</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>حفظ همه</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>بعداً</value>
+  </data>
 </root>

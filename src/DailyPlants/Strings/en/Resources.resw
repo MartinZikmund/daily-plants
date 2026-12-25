@@ -1314,4 +1314,28 @@
   <data name="TT_Trendelenburg_Caution" xml:space="preserve">
     <value>Do not try this if you have heart or lung issues, acid reflux, or brain or eye problems. Even a family history of glaucoma rules it out. Ask your doctor first. Most people feel dizzy or faint if they stand up too fast afterward and could fall, so get up slowly. Drinking 2 cups (about 500 ml) of cold water 30 minutes before rising may help.</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>Check your saved weights</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>Version 0.7 counted some weights saved in pounds as kilograms. The selected weights will be corrected. Clear any that are already right.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>All weights</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>Now</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>After</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>Correct selected</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>Keep all as is</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>Later</value>
+  </data>
 </root>

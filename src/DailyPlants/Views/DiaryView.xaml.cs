@@ -162,6 +162,7 @@ public sealed partial class DiaryView : Page
 
         try
         {
+            await App.Current.StartupDialogsClosed;
             await ViewModel.EvaluateTipsAsync(canPointAtARow);
         }
         catch (Exception ex)

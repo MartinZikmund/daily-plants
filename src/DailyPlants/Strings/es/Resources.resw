@@ -1314,4 +1314,28 @@
   <data name="Database_FailureOpenLogs" xml:space="preserve">
     <value>Abrir carpeta de registros</value>
   </data>
+  <data name="WeightReview_Title" xml:space="preserve">
+    <value>Revisa tus pesos guardados</value>
+  </data>
+  <data name="WeightReview_Message" xml:space="preserve">
+    <value>La versión 0.7 contó como kilogramos algunos pesos guardados en libras. Los pesos seleccionados se corregirán. Desmarca los que ya estén bien.</value>
+  </data>
+  <data name="WeightReview_SelectAll" xml:space="preserve">
+    <value>Todos los pesos</value>
+  </data>
+  <data name="WeightReview_Now" xml:space="preserve">
+    <value>Ahora</value>
+  </data>
+  <data name="WeightReview_After" xml:space="preserve">
+    <value>Después</value>
+  </data>
+  <data name="WeightReview_Correct" xml:space="preserve">
+    <value>Corregir</value>
+  </data>
+  <data name="WeightReview_KeepAll" xml:space="preserve">
+    <value>Conservar todo</value>
+  </data>
+  <data name="WeightReview_Later" xml:space="preserve">
+    <value>Más tarde</value>
+  </data>
 </root>
